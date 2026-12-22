@@ -60,26 +60,36 @@
     <h1>Generador de Boletas</h1>
     <p>Elige un negocio para abrir su plantilla:</p>
 
-    <div class="lista">
-      <a class="btn" href="./mundo pacifico/">
-        <span>mundo pacífico</span>
-        <span class="estado">Listo</span>
-      </a>
-      <a class="btn" href="./entel/">
-        <span>Entel</span>
-        <span class="estado">Abrir</span>
-      </a>
-      <a class="btn" href="./movistar/">
-        <span>Movistar</span>
-        <span class="estado">Abrir</span>
-      </a>
-      <a class="btn" href="./claro/">
-        <span>Claro</span>
-        <span class="estado">Abrir</span>
-      </a>
-    </div>
+    <div class="lista" id="lista-negocios"></div>
 
     <p class="nota">Cada enlace abre el <code>index.html</code> dentro de su carpeta.</p>
   </div>
+
+  <script>
+    const negocios = [
+      { nombre: "Mundo Pacífico", carpeta: "mundo pacifico", estado: "Listo" },
+      { nombre: "Entel", carpeta: "entel", estado: "Abrir" },
+      { nombre: "Movistar", carpeta: "movistar", estado: "Abrir" },
+      { nombre: "Claro", carpeta: "claro", estado: "Abrir" }
+    ];
+
+    const contenedor = document.getElementById("lista-negocios");
+
+    negocios.forEach(({ nombre, carpeta, estado }) => {
+      const enlace = document.createElement("a");
+      enlace.className = "btn";
+      enlace.href = `./${encodeURIComponent(carpeta)}/index.html`;
+
+      const spanNombre = document.createElement("span");
+      spanNombre.textContent = nombre;
+
+      const spanEstado = document.createElement("span");
+      spanEstado.className = "estado";
+      spanEstado.textContent = estado;
+
+      enlace.append(spanNombre, spanEstado);
+      contenedor.appendChild(enlace);
+    });
+  </script>
 </body>
 </html>
