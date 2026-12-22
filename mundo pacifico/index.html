@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Editor de comprobante — Mundo Pacífico</title>
+  <link rel="stylesheet" href="styles.css">
+  <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+  <main class="layout">
+    <form id="form" class="panel">
+      <h1>Comprobante Mundo Pacífico</h1>
+
+      <label>Precio (con punto)
+        <input type="text" id="precio" placeholder="19.990">
+      </label>
+
+      <label>Correo electrónico
+        <input type="email" id="correo" placeholder="cliente@correo.cl">
+      </label>
+
+      <label>RUT Cliente (con punto y guion)
+        <input type="text" id="rut" placeholder="12.345.678-9">
+      </label>
+
+      <label>Fecha de pago
+        <input
+  type="text"
+  id="fecha"
+  placeholder="DD-MM-AA"
+  inputmode="numeric"
+  maxlength="8"
+  autocomplete="off"
+/>
+
+      <label>Hora del pago (solo opción, no se escribe en la imagen)
+        <input type="time" id="hora">
+      </label>
+
+      <button type="button" id="descargar">Descargar comprobante (PNG)</button>
+    </form>
+
+    <section class="preview">
+      <canvas id="lienzo"></canvas>
+    </section>
+  </main>
+
+  <script src="script.js"></script>
+</body>
+</html>
