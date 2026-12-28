@@ -12,9 +12,9 @@ const inputs = {
 
 // Posiciones relativas (porcentaje de ancho y alto de boleta2.png)
 const POSICIONES = {
-  rut:           { x: 0.155, y: 0.380, align: "left" },
-  fecha:         { x: 0.433, y: 0.380, align: "left" },
-  monto:         { x: 0.6945, y: 0.380, align: "left" },
+  rut:           { x: 0.160, y: 0.380, align: "left" },
+  fecha:         { x: 0.434, y: 0.380, align: "left" },
+  monto:         { x: 0.6955, y: 0.380, align: "left" },
   transferencia: { x: 0.160, y: 0.514, align: "left" }
 };
 
