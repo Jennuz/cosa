@@ -127,7 +127,7 @@ fondo.onload = async () => {
 };
 ```[cite: 4, 9]
 
-### 2. Reemplazo en `entel/index.html` (dentro de `<style>`)
+### 2. Reemplazo en `index.html` (dentro de `<style>`)
 ```css
 @font-face {
   font-family: "HarmonyOS Sans";
