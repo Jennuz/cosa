@@ -95,6 +95,11 @@
       border-radius: 10px;
       font-size: 0.95rem;
     }
+    input:focus {
+      outline: none;
+      border-color: #0033ff;
+      box-shadow: 0 0 0 3px rgba(0, 51, 255, 0.14);
+    }
     .row {
       display: grid;
       grid-template-columns: 1fr 1fr;
@@ -141,16 +146,16 @@
       <p class="sub">Escribe los datos para sobreponerlos en <code>boleta2.png</code>.</p>
 
       <label for="rut">RUT</label>
-      <input id="rut" type="text" placeholder="Ej: 18456789-2" value="18456789-2" />
+      <input id="rut" type="text" placeholder="Ej: 18456789-2" value="18456789-2" autocomplete="off" />
 
       <div class="row">
         <div>
           <label for="fecha">Fecha</label>
-          <input id="fecha" type="text" placeholder="DD/MM/AAAA" />
+          <input id="fecha" type="text" placeholder="DD/MM/AAAA" autocomplete="off" />
         </div>
         <div>
           <label for="monto">Monto</label>
-          <input id="monto" type="text" placeholder="19990" value="19990" />
+          <input id="monto" type="text" placeholder="19990" value="19990" inputmode="numeric" autocomplete="off" />
         </div>
       </div>
 
@@ -169,6 +174,9 @@
     </div>
   </div>
 
-  <script src="./script.js"></script>
+  <script src="./script.js?v=2"></script>
 </body>
 </html>
+```[cite: 15]
+
+Dejé intactas las rutas `HarmonyOS_Sans_*.ttf`, los IDs y el diseño de Entel, sumando `input:focus` coherente con Mundo Pacífico, `autocomplete="off"` en los campos editables y `?v=2` en `script.js` para reducir choques de caché tras el deploy[cite: 13, 15].
