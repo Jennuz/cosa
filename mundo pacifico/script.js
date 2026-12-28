@@ -1,8 +1,11 @@
 const imagen = new Image();
-imagen.src = "boleta.png"; // o "boleta2.png" según lo que estés usando
+const CANDIDATAS_IMAGEN = ["./boleta.png", "./boleta2.png"];
+let indiceImagen = 0;
 
 const lienzo = document.getElementById("lienzo");
 const ctx = lienzo.getContext("2d");
+
+const FONT_FAMILY = '"Montserrat", system-ui, -apple-system, sans-serif';
 
 const campos = {
   precio: document.getElementById("precio"),
@@ -14,11 +17,11 @@ const campos = {
 
 // Posiciones relativas a la imagen (fracción del ancho/alto).
 const posiciones = {
-  precio: { x: 0.412, y: 0.532 },              // al lado del "$"
-  correo: { x: 0.50, y: 0.448, centro: true }, // bajo "Enviaremos el comprobante de pago a"
-  rut:    { x: 0.5178, y: 0.590 },               // al lado de "Rut Cliente:"
+  precio: { x: 0.412, y: 0.532 },               // al lado del "$"
+  correo: { x: 0.50, y: 0.448, centro: true },  // bajo "Enviaremos el comprobante de pago a"
+  rut:    { x: 0.5178, y: 0.590 },              // al lado de "Rut Cliente:"
   fecha:  { x: 0.55, y: 0.6385 },               // al lado de "Fecha de pago:"
-  hora:   { x: 0.50, y: 0.663, centro: true },                // ajusta y / x según dónde vaya la hora
+  hora:   { x: 0.50, y: 0.663, centro: true },  // ajusta y / x según dónde vaya la hora
 };
 
 // Control rápido de tamaño (escala respecto al ancho W) y grosor (peso)
@@ -97,6 +100,20 @@ function formatearHora(valor) {
   return limpio;
 }
 
+async function asegurarMontserrat() {
+  if (!document.fonts) return;
+  try {
+    await Promise.all([
+      document.fonts.load(`400 32px ${FONT_FAMILY}`),
+      document.fonts.load(`600 32px ${FONT_FAMILY}`),
+      document.fonts.load(`700 32px ${FONT_FAMILY}`),
+    ]);
+    await document.fonts.ready;
+  } catch (_) {
+    // Si falla la carga remota, cae al fallback del sistema
+  }
+}
+
 function dibujar() {
   if (!imagen.complete || imagen.naturalWidth === 0) return;
 
@@ -118,7 +135,7 @@ function dibujar() {
     const tam = Math.round(W * e.escala);
 
     ctx.save();
-    ctx.font = `${e.peso} ${tam}px Montserrat, sans-serif`;
+    ctx.font = `${e.peso} ${tam}px ${FONT_FAMILY}`;
     ctx.textAlign = p.centro ? "center" : "left";
     ctx.textBaseline = "middle";
 
@@ -186,19 +203,84 @@ if (btnNuevaHora) {
   });
 }
 
-imagen.onload = async () => {
-  if (document.fonts && document.fonts.ready) {
-    await document.fonts.ready;
-  }
+async function iniciarMundoPacifico() {
   if (campos.hora && !campos.hora.value) {
     campos.hora.value = horaPrueba;
   }
   dibujar();
-};
+  await asegurarMontserrat();
+  dibujar();
+}
 
-document.getElementById("descargar").addEventListener("click", () => {
+function cargarImagenFondo() {
+  imagen.onload = iniciarMundoPacifico;
+  imagen.onerror = () => {
+    indiceImagen += 1;
+    if (indiceImagen < CANDIDATAS_IMAGEN.length) {
+      imagen.src = CANDIDATAS_IMAGEN[indiceImagen];
+    } else {
+      console.error("No se pudo cargar la imagen de fondo en mundo pacifico/:", CANDIDATAS_IMAGEN);
+    }
+  };
+  imagen.src = CANDIDATAS_IMAGEN[0];
+}
+
+cargarImagenFondo();
+if (imagen.complete && imagen.naturalWidth > 0) {
+  iniciarMundoPacifico();
+}
+
+function canvasToBlobAsync(canvasEl, type = "image/png") {
+  return new Promise((resolve) => {
+    if (canvasEl.toBlob) {
+      canvasEl.toBlob((blob) => resolve(blob), type);
+      return;
+    }
+    try {
+      const dataUrl = canvasEl.toDataURL(type);
+      const [meta, b64] = dataUrl.split(",");
+      const mime = meta.match(/:(.*?);/)?.[1] || type;
+      const bin = atob(b64);
+      const bytes = new Uint8Array(bin.length);
+      for (let i = 0; i < bin.length; i++) bytes[i] = bin.charCodeAt(i);
+      resolve(new Blob([bytes], { type: mime }));
+    } catch (_) {
+      resolve(null);
+    }
+  });
+}
+
+async function exportarComprobante() {
+  dibujar();
+  const nombreArchivo = "comprobante-mundo-pacifico.png";
+  const blob = await canvasToBlobAsync(lienzo, "image/png");
+  if (!blob) return;
+
+  const archivo = new File([blob], nombreArchivo, { type: "image/png" });
+
+  if (navigator.share && (!navigator.canShare || navigator.canShare({ files: [archivo] }))) {
+    try {
+      await navigator.share({
+        files: [archivo],
+        title: "Comprobante Mundo Pacífico",
+      });
+      return;
+    } catch (err) {
+      if (err && err.name === "AbortError") return;
+    }
+  }
+
+  const url = URL.createObjectURL(blob);
   const a = document.createElement("a");
-  a.download = "comprobante-mundo-pacifico.png";
-  a.href = lienzo.toDataURL("image/png");
+  a.download = nombreArchivo;
+  a.href = url;
+  document.body.appendChild(a);
   a.click();
-});
+  a.remove();
+  setTimeout(() => URL.revokeObjectURL(url), 1500);
+}
+
+const btnDescargar = document.getElementById("descargar");
+if (btnDescargar) {
+  btnDescargar.addEventListener("click", exportarComprobante);
+}
