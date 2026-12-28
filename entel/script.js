@@ -120,57 +120,17 @@ document.getElementById("btn-hora").addEventListener("click", () => {
 document.getElementById("btn-descargar").addEventListener("click", descargarPNG);
 
 // Dibujar cuando carguen la imagen y las fuentes locales
-fondo.onload = async () => {
+async function iniciarBoleta() {
   renderBoleta();
   await cargarFuentes();
   renderBoleta();
+}
+
+fondo.onload = iniciarBoleta;
+fondo.onerror = () => {
+  console.error("No cargó ./boleta2.png");
 };
-```[cite: 4, 9]
 
- 2. Reemplazo en `index.html` (dentro de `<style>`)
-```css
-@font-face {
-  font-family: "HarmonyOS Sans";
-  src: url("./HarmonyOS_Sans_Thin.ttf") format("truetype");
-  font-weight: 100;
-  font-style: normal;
-  font-display: swap;
+if (fondo.complete && fondo.naturalWidth > 0) {
+  iniciarBoleta();
 }
-@font-face {
-  font-family: "HarmonyOS Sans";
-  src: url("./HarmonyOS_Sans_Light.ttf") format("truetype");
-  font-weight: 300;
-  font-style: normal;
-  font-display: swap;
-}
-@font-face {
-  font-family: "HarmonyOS Sans";
-  src: url("./HarmonyOS_Sans_Regular.ttf") format("truetype");
-  font-weight: 400;
-  font-style: normal;
-  font-display: swap;
-}
-@font-face {
-  font-family: "HarmonyOS Sans";
-  src: url("./HarmonyOS_Sans_Medium.ttf") format("truetype");
-  font-weight: 500;
-  font-style: normal;
-  font-display: swap;
-}
-@font-face {
-  font-family: "HarmonyOS Sans";
-  src: url("./HarmonyOS_Sans_Bold.ttf") format("truetype");
-  font-weight: 700;
-  font-style: normal;
-  font-display: swap;
-}
-@font-face {
-  font-family: "HarmonyOS Sans";
-  src: url("./HarmonyOS_Sans_Black.ttf") format("truetype");
-  font-weight: 900;
-  font-style: normal;
-  font-display: swap;
-}
-
-* { box-sizing: border-box; font-family: "HarmonyOS Sans", system-ui, -apple-system, sans-serif; }
-```[cite: 3, 9]
