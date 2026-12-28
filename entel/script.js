@@ -83,21 +83,59 @@ function renderBoleta() {
   dibujarTexto(inputs.rut.value.trim(), POSICIONES.rut, fontSize);
   dibujarTexto(inputs.fecha.value.trim(), POSICIONES.fecha, fontSize);
   dibujarTexto(inputs.monto.value.trim(), POSICIONES.monto, fontSize);
-  dibujarTexto(inputs.transferencia.value.trim(), POSICIONES.transferencia, fontSize,"#111827", 500);
+  dibujarTexto(inputs.transferencia.value.trim(), POSICIONES.transferencia, fontSize, "#111827", 500);
 }
 
-function descargarPNG() {
-  canvas.toBlob((blob) => {
-    if (!blob) return;
-    const url = URL.createObjectURL(blob);
-    const a = document.createElement("a");
-    a.href = url;
-    a.download = "comprobante-entel.png";
-    document.body.appendChild(a);
-    a.click();
-    a.remove();
-    setTimeout(() => URL.revokeObjectURL(url), 1000);
-  }, "image/png");
+function canvasToBlobAsync(canvasEl, type = "image/png") {
+  return new Promise((resolve) => {
+    if (canvasEl.toBlob) {
+      canvasEl.toBlob((blob) => resolve(blob), type);
+      return;
+    }
+    try {
+      const dataUrl = canvasEl.toDataURL(type);
+      const [meta, b64] = dataUrl.split(",");
+      const mime = meta.match(/:(.*?);/)?.[1] || type;
+      const bin = atob(b64);
+      const bytes = new Uint8Array(bin.length);
+      for (let i = 0; i < bin.length; i++) bytes[i] = bin.charCodeAt(i);
+      resolve(new Blob([bytes], { type: mime }));
+    } catch (_) {
+      resolve(null);
+    }
+  });
+}
+
+async function descargarPNG() {
+  renderBoleta();
+  const nombreArchivo = "comprobante-entel.png";
+  const blob = await canvasToBlobAsync(canvas, "image/png");
+  if (!blob) return;
+
+  const archivo = new File([blob], nombreArchivo, { type: "image/png" });
+
+  // En iPhone/móviles compatibles: abre el sheet nativo con "Guardar imagen" (a Fotos)
+  if (navigator.share && (!navigator.canShare || navigator.canShare({ files: [archivo] }))) {
+    try {
+      await navigator.share({
+        files: [archivo],
+        title: "Comprobante Entel"
+      });
+      return;
+    } catch (err) {
+      if (err && err.name === "AbortError") return;
+    }
+  }
+
+  // Respaldo para escritorio o navegadores sin Web Share de archivos
+  const url = URL.createObjectURL(blob);
+  const a = document.createElement("a");
+  a.href = url;
+  a.download = nombreArchivo;
+  document.body.appendChild(a);
+  a.click();
+  a.remove();
+  setTimeout(() => URL.revokeObjectURL(url), 1500);
 }
 
 // Valores iniciales
