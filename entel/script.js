@@ -127,7 +127,7 @@ fondo.onload = async () => {
 };
 ```[cite: 4, 9]
 
- 2. Reemplazo en `entel/index.html` (dentro de `<style>`)
+ 2. Reemplazo en `index.html` (dentro de `<style>`)
 ```css
 @font-face {
   font-family: "HarmonyOS Sans";
@@ -174,7 +174,3 @@ fondo.onload = async () => {
 
 * { box-sizing: border-box; font-family: "HarmonyOS Sans", system-ui, -apple-system, sans-serif; }
 ```[cite: 3, 9]
-
-### Recordatorio al subir a GitHub
-- Borra los archivos viejos `fuente*.ttf` corruptos de `entel/` para no dejar basura en el repo[cite: 2, 5, 7, 8].
-- Sube los 6 `HarmonyOS_Sans_*.ttf` con **exactamente** esas mayúsculas/minúsculas dentro de `entel/`[cite: 5, 9].
