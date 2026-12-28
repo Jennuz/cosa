@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Selector de Boletas</title>
+  <title>Acceso - Selector de Boletas</title>
   <style>
     * { box-sizing: border-box; font-family: system-ui, -apple-system, sans-serif; }
     body {
@@ -24,10 +24,19 @@
       box-shadow: 0 10px 25px rgba(0, 0, 0, 0.08);
       text-align: center;
     }
-    h1 { margin: 0 0 8px; font-size: 1.4rem; color: #111827; }
-    p { margin: 0 0 20px; color: #6b7280; font-size: 0.95rem; }
-    .lista { display: flex; flex-direction: column; gap: 12px; }
-    a.btn {
+    .hidden { display: none; }
+    h1 { margin: 0 0 8px; font-size: 1.35rem; color: #111827; }
+    p { margin: 0 0 16px; color: #6b7280; font-size: 0.95rem; }
+    input {
+      width: 100%;
+      padding: 12px 14px;
+      margin-bottom: 10px;
+      border: 1px solid #d1d5db;
+      border-radius: 10px;
+      font-size: 1rem;
+    }
+    button, a.btn {
+      width: 100%;
       display: flex;
       align-items: center;
       justify-content: space-between;
@@ -35,12 +44,12 @@
       border-radius: 12px;
       background: #076682;
       color: #fff;
+      border: 0;
       text-decoration: none;
       font-weight: 600;
-      transition: transform 0.1s, opacity 0.15s;
+      cursor: pointer;
     }
-    a.btn:hover { opacity: 0.92; }
-    a.btn:active { transform: scale(0.98); }
+    .lista { display: flex; flex-direction: column; gap: 12px; margin-top: 16px; }
     .estado {
       font-size: 0.78rem;
       font-weight: 500;
@@ -48,47 +57,95 @@
       border-radius: 999px;
       background: rgba(255, 255, 255, 0.18);
     }
-    .nota {
-      margin-top: 18px;
-      font-size: 0.82rem;
-      color: #6b7280;
-    }
+    .error { color: #b91c1c; font-size: 0.9rem; margin: 8px 0 0; min-height: 20px; }
+    .top-bar { display: flex; justify-content: space-between; align-items: center; gap: 12px; }
+    .salir { width: auto; padding: 8px 12px; background: #374151; font-size: 0.85rem; }
+    .badge { font-size: 0.8rem; color: #076682; font-weight: 600; margin: 8px 0 0; }
   </style>
 </head>
 <body>
-  <div class="card">
-    <h1>Generador de Boletas</h1>
+  <div class="card" id="login-box">
+    <h1>Iniciar sesión</h1>
+    <p>Acceso requerido en cada entrada.</p>
+    <form id="login-form">
+      <input type="text" id="usuario" placeholder="Usuario" autocomplete="off" required />
+      <input type="password" id="clave" placeholder="Contraseña" autocomplete="off" required />
+      <button type="submit">Entrar</button>
+      <p class="error" id="error-msg"></p>
+    </form>
+  </div>
+
+  <div class="card hidden" id="menu-box">
+    <div class="top-bar">
+      <h1 style="margin:0;">Generador de Boletas</h1>
+      <button type="button" class="salir" id="btn-salir">Salir</button>
+    </div>
+    <p class="badge" id="usuario-activo"></p>
     <p>Elige un negocio para abrir su plantilla:</p>
-
     <div class="lista" id="lista-negocios"></div>
-
-    <p class="nota">Cada enlace abre el <code>index.html</code> dentro de su carpeta.</p>
   </div>
 
   <script>
+    const USUARIOS_VALIDOS = {
+      "fernando": "Fernando 1234"
+    };
+
     const negocios = [
-      { nombre: "Mundo Pacífico", carpeta: "mundo pacifico", estado: "Listo" },
-      { nombre: "Entel", carpeta: "entel", estado: "Abrir" },
-      { nombre: "Movistar", carpeta: "movistar", estado: "Abrir" },
-      { nombre: "Claro", carpeta: "claro", estado: "Abrir" }
+      { nombre: "Mundo Pacífico", carpeta: "mundo pacifico", archivo: "index.html", estado: "Listo" },
+      { nombre: "Entel", carpeta: "entel", archivo: "index.html", estado: "Listo" },
+      { nombre: "Movistar", carpeta: "movistar", archivo: "index.html", estado: "Abrir" },
+      { nombre: "Claro", carpeta: "claro", archivo: "index.html", estado: "Abrir" }
     ];
 
+    const loginBox = document.getElementById("login-box");
+    const menuBox = document.getElementById("menu-box");
+    const form = document.getElementById("login-form");
+    const errorMsg = document.getElementById("error-msg");
+    const usuarioActivo = document.getElementById("usuario-activo");
     const contenedor = document.getElementById("lista-negocios");
 
-    negocios.forEach(({ nombre, carpeta, estado }) => {
-      const enlace = document.createElement("a");
-      enlace.className = "btn";
-      enlace.href = `./${encodeURIComponent(carpeta)}/index.html`;
+    function renderMenu(nombreUsuario) {
+      contenedor.innerHTML = "";
+      usuarioActivo.textContent = `Sesión temporal: ${nombreUsuario}`;
 
-      const spanNombre = document.createElement("span");
-      spanNombre.textContent = nombre;
+      negocios.forEach(({ nombre, carpeta, archivo, estado }) => {
+        const enlace = document.createElement("a");
+        enlace.className = "btn";
+        enlace.href = `./${encodeURIComponent(carpeta)}/${encodeURIComponent(archivo)}`;
 
-      const spanEstado = document.createElement("span");
-      spanEstado.className = "estado";
-      spanEstado.textContent = estado;
+        const spanNombre = document.createElement("span");
+        spanNombre.textContent = nombre;
 
-      enlace.append(spanNombre, spanEstado);
-      contenedor.appendChild(enlace);
+        const spanEstado = document.createElement("span");
+        spanEstado.className = "estado";
+        spanEstado.textContent = estado;
+
+        enlace.append(spanNombre, spanEstado);
+        contenedor.appendChild(enlace);
+      });
+    }
+
+    form.addEventListener("submit", (e) => {
+      e.preventDefault();
+      const u = document.getElementById("usuario").value.trim().toLowerCase();
+      const p = document.getElementById("clave").value;
+
+      if (Object.prototype.hasOwnProperty.call(USUARIOS_VALIDOS, u) && USUARIOS_VALIDOS[u] === p) {
+        errorMsg.textContent = "";
+        loginBox.classList.add("hidden");
+        menuBox.classList.remove("hidden");
+        renderMenu(u);
+      } else {
+        errorMsg.textContent = "Usuario o contraseña no válidos.";
+      }
+    });
+
+    document.getElementById("btn-salir").addEventListener("click", () => {
+      contenedor.innerHTML = "";
+      document.getElementById("usuario").value = "";
+      document.getElementById("clave").value = "";
+      menuBox.classList.add("hidden");
+      loginBox.classList.remove("hidden");
     });
   </script>
 </body>
