@@ -26,7 +26,7 @@ const POSICIONES = {
   monto:             { x: 0.30,  y: 0.695,  align: "left", escala: 0.022, peso: 500, color: "#111827" },
   cuentaCliente:     { x: 0.865, y: 0.653,  align: "left", escala: 0.022, peso: 500, color: "#111827" },
   rut:               { x: 0.865, y: 0.695,  align: "left", escala: 0.022, peso: 500, color: "#111827" },
-  montoCancelado:    { x: 0.455, y: 0.7847, align: "left", escala: 0.043, peso: 700, color: "#E60000", fuente: FONT_MONTO_CANCELADO },
+  montoCancelado:    { x: 0.455, y: 0.7843, align: "left", escala: 0.043, peso: 700, color: "#E60000", fuente: FONT_MONTO_CANCELADO },
   correoEnviadoA:    { x: 0.502, y: 0.9163,  align: "left", escala: 0.021, peso: 500, color: "#375dbd" }
 };
 
