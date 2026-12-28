@@ -1,7 +1,7 @@
 const canvas = document.getElementById("boletaCanvas");
 const ctx = canvas.getContext("2d");
 
-const FONT_FAMILY = '"FuenteEntel", system-ui, -apple-system, sans-serif';
+const FONT_FAMILY = '"HarmonyOS Sans", system-ui, -apple-system, sans-serif';
 
 const inputs = {
   rut: document.getElementById("rut"),
@@ -121,6 +121,60 @@ document.getElementById("btn-descargar").addEventListener("click", descargarPNG)
 
 // Dibujar cuando carguen la imagen y las fuentes locales
 fondo.onload = async () => {
+  renderBoleta();
   await cargarFuentes();
   renderBoleta();
 };
+```[cite: 4, 9]
+
+### 2. Reemplazo en `entel/index.html` (dentro de `<style>`)
+```css
+@font-face {
+  font-family: "HarmonyOS Sans";
+  src: url("./HarmonyOS_Sans_Thin.ttf") format("truetype");
+  font-weight: 100;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: "HarmonyOS Sans";
+  src: url("./HarmonyOS_Sans_Light.ttf") format("truetype");
+  font-weight: 300;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: "HarmonyOS Sans";
+  src: url("./HarmonyOS_Sans_Regular.ttf") format("truetype");
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: "HarmonyOS Sans";
+  src: url("./HarmonyOS_Sans_Medium.ttf") format("truetype");
+  font-weight: 500;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: "HarmonyOS Sans";
+  src: url("./HarmonyOS_Sans_Bold.ttf") format("truetype");
+  font-weight: 700;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: "HarmonyOS Sans";
+  src: url("./HarmonyOS_Sans_Black.ttf") format("truetype");
+  font-weight: 900;
+  font-style: normal;
+  font-display: swap;
+}
+
+* { box-sizing: border-box; font-family: "HarmonyOS Sans", system-ui, -apple-system, sans-serif; }
+```[cite: 3, 9]
+
+### Recordatorio al subir a GitHub
+- Borra los archivos viejos `fuente*.ttf` corruptos de `entel/` para no dejar basura en el repo[cite: 2, 5, 7, 8].
+- Sube los 6 `HarmonyOS_Sans_*.ttf` con **exactamente** esas mayúsculas/minúsculas dentro de `entel/`[cite: 5, 9].
