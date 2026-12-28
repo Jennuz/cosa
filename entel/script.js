@@ -15,7 +15,7 @@ const POSICIONES = {
   rut:           { x: 0.155, y: 0.380, align: "left" },
   fecha:         { x: 0.433, y: 0.380, align: "left" },
   monto:         { x: 0.6945, y: 0.380, align: "left" },
-  transferencia: { x: 0.145, y: 0.562, align: "left" }
+  transferencia: { x: 0.160, y: 0.514, align: "left" }
 };
 
 const fondo = new Image();
@@ -83,7 +83,7 @@ function renderBoleta() {
   dibujarTexto(inputs.rut.value.trim(), POSICIONES.rut, fontSize);
   dibujarTexto(inputs.fecha.value.trim(), POSICIONES.fecha, fontSize);
   dibujarTexto(inputs.monto.value.trim(), POSICIONES.monto, fontSize);
-  dibujarTexto(inputs.transferencia.value.trim(), POSICIONES.transferencia, fontSize);
+  dibujarTexto(inputs.transferencia.value.trim(), POSICIONES.transferencia, fontSize,"#111827", 500);
 }
 
 function descargarPNG() {
